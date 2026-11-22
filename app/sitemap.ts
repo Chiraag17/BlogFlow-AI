@@ -8,6 +8,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const now = new Date();
 
+  // Only expose publicly accessible pages.
+  // Auth-gated routes (/dashboard, /generator, /research, /studio,
+  // /analytics, /integrations, etc.) are excluded — Google would hit
+  // the NextAuth redirect to /login and waste crawl budget.
   return [
     {
       url: `${baseUrl}/`,
@@ -20,42 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/generator`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/research`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/studio`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/dashboard`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/analytics`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.75,
-    },
-    {
-      url: `${baseUrl}/integrations`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
     },
     {
       url: `${baseUrl}/login`,
