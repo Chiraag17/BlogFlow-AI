@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Providers from "./providers";
 
@@ -11,6 +11,10 @@ const SEO_TITLE = "BlogFlow AI — AI Content Research, Drafting & CMS Studio";
 const SEO_DESCRIPTION =
   "Transform any topic or website into citation-grounded, SEO-optimized articles with live web research, editorial review, and WordPress publishing.";
 
+export const viewport: Viewport = {
+  themeColor: "#0B221B",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(APP_BASE_URL),
   title: {
@@ -19,6 +23,18 @@ export const metadata: Metadata = {
   },
   description: SEO_DESCRIPTION,
   applicationName: "BlogFlow AI",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
+  manifest: "/site.webmanifest",
   keywords: [
     "AI blog generator",
     "SEO content automation",
